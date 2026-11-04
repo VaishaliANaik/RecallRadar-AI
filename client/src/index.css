@@ -1,0 +1,199 @@
+
+/* =========================================
+   RECALL RADAR AI - ADMIN LOGIN
+   Theme: Deep Teal + Electric Cyan
+========================================= */
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Main Background */
+
+.login-container {
+	min-height: 100vh;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 25px;
+
+	background:
+		radial-gradient(circle at 15% 20%, #80f5eb 0%, transparent 35%),
+		radial-gradient(circle at 85% 80%, #20a9ae 0%, transparent 40%),
+		linear-gradient(135deg, #50d5d2, #159da5, #087d89);
+}
+
+/* Login Card */
+
+.login-box {
+	width: 100%;
+	max-width: 380px;
+	padding: 38px 30px;
+
+	text-align: center;
+
+	background: linear-gradient(
+		145deg,
+		#235c70,
+		#123c50,
+		#092d3c
+	);
+
+	border: 1px solid rgba(111, 255, 245, 0.5);
+
+	box-shadow:
+		0 0 0 9px rgba(76, 239, 231, 0.18),
+		0 0 25px rgba(0, 255, 240, 0.3),
+		0 20px 50px rgba(0, 30, 40, 0.35);
+
+	transition: 0.3s ease;
+}
+
+.login-box:hover {
+	box-shadow:
+		0 0 0 10px rgba(76, 239, 231, 0.22),
+		0 0 35px rgba(0, 255, 240, 0.4),
+		0 25px 55px rgba(0, 30, 40, 0.4);
+}
+
+/* Project Name */
+
+.login-box h1 {
+	color: #65eee5;
+	font-size: 27px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	margin-bottom: 12px;
+}
+
+/* Login Heading */
+
+.login-box h2 {
+	color: #b8f5f1;
+	font-size: 19px;
+	font-weight: 400;
+	letter-spacing: 5px;
+	text-transform: uppercase;
+	margin-bottom: 32px;
+}
+
+/* Labels */
+
+.login-box form label {
+	display: block;
+	text-align: left;
+	color: #b8dfe0;
+	font-size: 13px;
+	margin-bottom: 7px;
+	letter-spacing: 1px;
+}
+
+/* Input Fields */
+
+.login-box input {
+	width: 100%;
+	padding: 12px 10px;
+	margin-bottom: 5px;
+
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid rgba(165, 236, 235, 0.55);
+
+	color: #ffffff;
+	font-size: 14px;
+	outline: none;
+
+	transition: 0.3s ease;
+}
+
+.login-box input::placeholder {
+	color: #a4cbd0;
+}
+
+.login-box input:focus {
+	border-bottom: 2px solid #55f5e8;
+	box-shadow: 0 5px 10px -10px #55f5e8;
+}
+
+/* Validation Error Messages */
+
+.login-box .error {
+	min-height: 20px;
+	text-align: left;
+	color: #ffaaaa;
+	font-size: 11px;
+	margin-bottom: 14px;
+}
+
+/* Login Button */
+
+.login-box button {
+	width: 100%;
+	padding: 15px;
+	margin-top: 10px;
+
+	border: none;
+	background: #062b36;
+	color: #ffffff;
+
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.login-box button:hover:not(:disabled) {
+	background: #087f88;
+	box-shadow: 0 0 18px rgba(67, 255, 238, 0.4);
+	transform: translateY(-2px);
+}
+
+.login-box button:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+.login-box button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Keyboard Accessibility */
+
+.login-box button:focus-visible,
+.login-box input:focus-visible {
+	outline: 2px solid #72fff2;
+	outline-offset: 4px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 480px) {
+
+	.login-container {
+		padding: 20px;
+	}
+
+	.login-box {
+		max-width: 100%;
+		padding: 30px 22px;
+	}
+
+	.login-box h1 {
+		font-size: 23px;
+	}
+
+	.login-box h2 {
+		font-size: 16px;
+		letter-spacing: 3px;
+	}
+}
