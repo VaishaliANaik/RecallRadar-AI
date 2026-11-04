@@ -6,8 +6,9 @@ import { authMiddleware } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/profile",authMiddleware,(req,res)=>{
+router.get("/me",authMiddleware,(req,res)=>{
     return res.json({
+        success:true,
         message:"Profile accessed successfully",
         user: req.user
     })

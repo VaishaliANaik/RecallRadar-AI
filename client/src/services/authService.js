@@ -8,7 +8,7 @@ const API = axios.create({
 
 // Login API
 export const loginAdmin = (data) => {
-	return API.post("/auth/login", data);
+	return API.post("/user/signin", data);
 };
 
 // Get logged-in admin

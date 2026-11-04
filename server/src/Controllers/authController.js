@@ -1,9 +1,10 @@
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv"
+dotenv.config();
 import bcrypt from "bcryptjs";
 import pool from "../config/db.js";
-import dotenv from "dotenv"
 
-dotenv.config();
+
 
 const cookie_parameter = {
   httpOnly: true,
@@ -26,6 +27,7 @@ export async function authController(req, res) {
     const [rows] = await pool.execute(query, [email]);
 
     if (rows.length === 0) {
+  
       return res.status(404).json({
         message: "user not found",
       });
@@ -56,6 +58,7 @@ export async function authController(req, res) {
     res.cookie("token", token, cookie_parameter);
 
     return res.status(200).json({
+      success:true,
       message: "Login successful",
       user: {
         id: user.id,
