@@ -1,88 +1,70 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCurrentAdmin, logoutAdmin } from "../services/authService";
 import { toast } from "react-toastify";
 
 function Dashboard() {
+  const navigate = useNavigate();
 
-	const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
-	const [admin, setAdmin] = useState(null);
+  useEffect(() => {
+    const checkAdmin = async () => {
+      try {
+        const response = await getCurrentAdmin();
 
-	useEffect(() => {
+        console.log("API Response", response.data);
+        const currentUser = response.data.user;
 
-		const checkAdmin = async () => {
+        setUser(currentUser);
+        setIsAdmin(currentUser.role === "admin");
+      } catch (error) {
+        navigate("/login", {
+          replace: true,
+        });
+      }
+    };
 
-			try {
+    checkAdmin();
+  }, [navigate]);
 
-				const response = await getCurrentAdmin();
+  const handleLogout = async () => {
+    try {
+      await logoutAdmin();
 
-				setAdmin(response.data.admin);
+      toast.success("Logged out successfully");
 
-			} catch (error) {
+      navigate("/login", {
+        replace: true,
+      });
+    } catch (error) {
+      toast.error("Logout failed");
+    }
+  };
 
-				navigate("/login", {
-					replace: true
-				});
+  if (!isAdmin) {
+    return <h2>Loading Dashboard...</h2>;
+  }
 
-			}
+  return (
+    <div className="dashboard">
+      <h1>RecallRadar AI</h1>
 
-		};
+      <h2>Admin Dashboard</h2>
 
-		checkAdmin();
+      <h3>Welcome, {user.name}</h3>
 
-	}, [navigate]);
+      <p>Email: {user.email}</p>
 
-	const handleLogout = async () => {
+      <p>Role: {user.role}</p>
 
-		try {
-
-			await logoutAdmin();
-
-			toast.success("Logged out successfully");
-
-			navigate("/login", {
-				replace: true
-			});
-
-		} catch (error) {
-
-			toast.error("Logout failed");
-
-		}
-
-	};
-
-	if (!admin) {
-		return <h2>Loading Dashboard...</h2>;
-	}
-
-	return (
-
-		<div className="dashboard">
-
-			<h1>RecallRadar AI</h1>
-
-			<h2>Admin Dashboard</h2>
-
-			<h3>Welcome, {admin.name}</h3>
-
-			<p>Email: {admin.email}</p>
-
-			<p>Role: {admin.role}</p>
-
-			<button onClick={handleLogout}>
-				Logout
-			</button>
-
-		</div>
-
-	);
+      <button onClick={handleLogout}>Logout</button>
+    </div>
+  );
 }
 
 export default Dashboard;
-
 
 // function Dashboard() {
 

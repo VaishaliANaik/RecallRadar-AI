@@ -6,7 +6,7 @@ import pool from "../config/db.js";
 
 
 
-const cookie_parameter = {
+export const cookie_parameter = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",

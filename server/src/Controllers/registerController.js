@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import pool from "../config/db.js";
 
 export async function registerController(req,res){
-    const {name,email,password,role} =req.body;
+    const {name,email,password} =req.body;
 
     if(!name || !email || !password){
         return res.status(401).json({
@@ -24,9 +24,9 @@ export async function registerController(req,res){
 
     const hashedPassword = await bcrypt.hash(password,10);
 
-    const query2 = "insert INTO users(name,email,password,role) values(?,?,?,?)";
+    const query2 = "insert INTO users(name,email,password) values(?,?,?)";
     try{
-        const [data] = await pool.execute(query2,[name,email,hashedPassword,role]);
+        const [data] = await pool.execute(query2,[name,email,hashedPassword]);
         console.log(data)
         return res.json({
             message:"register sucessfully!"
