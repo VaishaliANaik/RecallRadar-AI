@@ -1,12 +1,20 @@
-import express from "express";
-import jwt from "jsonwebtoken"
-import dotenv from "dotenv";
-import cookieParser from "cookie-parser";
-import { registerController } from "../Controllers/registerController.js";
 
+import express from "express";
+
+import {
+    registerController
+} from "../Controllers/registerController.js";
+
+import {
+    registerAdminController
+} from "../Controllers/adminRegisterController.js";
 
 const router = express.Router();
 
-router.post("/signup",registerController);
+// Existing Supplier/User registration
+router.post("/signup", registerController);
+
+// Invitation-protected Admin registration
+router.post("/admin/signup", registerAdminController);
 
 export default router;

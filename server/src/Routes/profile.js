@@ -1,17 +1,37 @@
+
 import express from "express";
-import jwt from "jsonwebtoken"
-import dotenv from "dotenv";
-import cookieParser from "cookie-parser";
-import { authMiddleware } from "../middleware/authMiddleware.js";
+
+import {
+    authMiddleware
+} from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/me",authMiddleware,(req,res)=>{
+// Get logged-in user
+router.get("/me", authMiddleware, (req, res) => {
+
     return res.json({
-        success:true,
-        message:"Profile accessed successfully",
+        success: true,
+        message: "Profile accessed successfully",
         user: req.user
-    })
-})
+    });
+
+});
+
+// Logout
+router.post("/logout", (req, res) => {
+
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax"
+    });
+
+    return res.json({
+        success: true,
+        message: "Logged out successfully"
+    });
+
+});
 
 export default router;

@@ -182,3 +182,238 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* =====================================
+   RECALLRADAR AI - ADMIN DASHBOARD
+   Theme: Deep Teal + Electric Cyan
+===================================== */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f4fafa;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: linear-gradient(
+        180deg,
+        #123c50,
+        #092d3c
+    );
+    color: white;
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    color: #65eee5;
+    font-size: 22px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #c4e3e4;
+    padding: 13px 15px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #087f88;
+    color: white;
+}
+
+/* Logout */
+
+.sidebar button {
+    margin-top: auto;
+    padding: 12px;
+    border: 1px solid #55f5e8;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+}
+
+.sidebar button:hover {
+    background: #087f88;
+}
+
+/* Main content */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 50, 60, 0.06);
+}
+
+.dashboard-header h2 {
+    color: #123c50;
+}
+
+.dashboard-header p {
+    color: #087f88;
+    font-size: 14px;
+}
+
+/* Dashboard home */
+
+.dashboard-home {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.dashboard-home h1 {
+    color: #123c50;
+    margin-bottom: 20px;
+}
+
+.dashboard-home p {
+    margin-top: 12px;
+    color: #52727b;
+}
+
+/* =====================================
+   PRODUCTS PAGE
+===================================== */
+
+.products-page {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 50, 60, 0.06);
+}
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.products-header h1 {
+    color: #123c50;
+}
+
+/* Add Product button */
+
+.products-header button {
+    background: #087f88;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.products-header button:hover {
+    background: #065e67;
+}
+
+/* Search */
+
+.products-page > input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c9dddd;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.products-page > input:focus {
+    border-color: #087f88;
+}
+
+/* Product table */
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-table th {
+    background: #e6f6f5;
+    color: #123c50;
+    padding: 15px;
+    text-align: left;
+}
+
+.product-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5eeee;
+}
+
+.product-table tr:hover {
+    background: #f4fafa;
+}
+
+.product-table button {
+    background: #087f88;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar button {
+        margin-top: 20px;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .products-page {
+        overflow-x: auto;
+    }
+
+    .product-table {
+        min-width: 550px;
+    }
+}

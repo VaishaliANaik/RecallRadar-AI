@@ -1,9 +1,9 @@
-import  express  from "express";
-import cookieParser from "cookie-parser";
+
+import express from "express";
 import { authController } from "../Controllers/authController.js";
 
-
 const router = express.Router();
-router.post("/signin",authController);
+
+router.post("/login", authController);
 
 export default router;

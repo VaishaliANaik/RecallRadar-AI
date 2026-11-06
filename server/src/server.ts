@@ -1,43 +1,52 @@
+
 import "dotenv/config";
 import express from "express";
-import pool from "./config/db.js";
-import { registerController } from "./Controllers/registerController.js";
-import  Register  from "./Routes/Register.js";
-import profile from "./Routes/profile.js";
-import SignIn from "./Routes/SignIn.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
+// Import Routes
+import Register from "./Routes/Register.js";
+import profile from "./Routes/profile.js";
+import SignIn from "./Routes/SignIn.js";
+import productRoutes from "./Routes/productRoutes.js";
+
 export const app = express();
 
+// CORS CONFIGURATION
 app.use(cors({
-    origin:process.env.VITE_ORIGIN,
-    credentials:true
-}))
+    origin: "http://localhost:5173",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
-app.use(cookieParser())
+// MIDDLEWARE
 app.use(express.json());
+app.use(cookieParser());
 
+// API ROUTES
 
-app.use("/api/auth",Register);
+// Signup
+app.use("/api/auth", Register);
 
-app.use("/api/user",SignIn);
+// Admin Login
+app.use("/api/auth", SignIn);
 
-app.use("/api/auth",profile);
+// Profile
+app.use("/api/auth", profile);
 
+// Products
+app.use("/api/products", productRoutes);
+
+// HOME ROUTE
 app.get("/", (req, res) => {
     res.json({
+        success: true,
         message: "RecallRadar API running"
     });
 });
 
-
-
-
-
-
-
-
+// SERVER START
 const PORT = Number(process.env.PORT) || 6500;
 
 app.listen(PORT, () => {

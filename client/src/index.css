@@ -197,3 +197,106 @@ body {
 		letter-spacing: 3px;
 	}
 }
+
+
+/* SIGNUP PAGE */
+
+.signup-box {
+    max-width: 430px;
+}
+
+.signup-description {
+    color: #b8dfe0;
+    font-size: 13px;
+    margin-top: -20px;
+    margin-bottom: 25px;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 55px;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 0;
+    width: auto;
+    padding: 5px 8px;
+    margin: 0;
+    background: transparent;
+    color: #65eee5;
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
+.password-wrapper .toggle-password:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    text-decoration: underline;
+}
+
+.signup-footer {
+    color: #b8dfe0;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.signup-footer a {
+    color: #65eee5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.signup-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* Admin signup improvements */
+
+.signup-box {
+    max-width: 480px;
+}
+
+.signup-description {
+    color: #b8e7e9;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.signup-footer {
+    color: #c5e9e9;
+    margin-top: 18px;
+}
+
+.signup-footer a {
+    color: #65eee5;
+    font-weight: 700;
+}
+
+.signup-box .error {
+    min-height: 17px;
+}
+
+.signup-box .admin-show {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0;
+    margin: 0 0 20px;
+}
+
+.signup-box .admin-show input {
+    width: auto;
+    margin: 0;
+}
+
+.signup-box input {
+    max-width: 100%;
+}
