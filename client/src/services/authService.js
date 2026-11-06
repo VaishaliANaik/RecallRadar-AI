@@ -1,10 +1,6 @@
 
 import axios from "axios";
-
-const API = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:6500/api",
-    withCredentials: true
-});
+import API from "./api";
 
 // Admin Login
 export const loginAdmin = (data) =>

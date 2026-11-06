@@ -5,10 +5,12 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 // Import Routes
+import batch from "./module/batch.js";
 import Register from "./Routes/Register.js";
 import profile from "./Routes/profile.js";
 import SignIn from "./Routes/SignIn.js";
 import productRoutes from "./Routes/productRoutes.js";
+import  suppliers from "./module/supplier.js"
 
 export const app = express();
 
@@ -37,6 +39,12 @@ app.use("/api/auth", profile);
 
 // Products
 app.use("/api/products", productRoutes);
+
+//Batch
+app.use("/api/auth",batch);
+
+//Suppliers
+app.use("/api/auth",suppliers);
 
 // HOME ROUTE
 app.get("/", (req, res) => {

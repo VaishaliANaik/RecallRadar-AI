@@ -1,67 +1,26 @@
-
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+import { getToken } from "../utils/tokenUtil.js";
 
-// =====================================
-// VERIFY JWT TOKEN
-// =====================================
 
-export const authMiddleware = (req, res, next) => {
-
-    const token = req.cookies?.token;
-
-    if (!token) {
-
+export const authMiddleware = (req,res,next) =>{
+    const token = getToken(req);
+    if(!token){
         return res.status(401).json({
-            success: false,
-            message: "Access denied. Token missing"
-        });
-
+            message:"Access denied. token missing"
+        })
     }
-
-    try {
-
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
-
-        req.user = decoded;
+    try{
+        const decoded = jwt.verify(token,process.env.JWT_SECRET)
+        
+         req.user = decoded;
+        
 
         next();
-
-    } catch (error) {
-
+    }catch(error){
+        
         return res.status(401).json({
-            success: false,
-            message: "Invalid or expired token"
-        });
-
+            message:"Invalid token"
+        })
     }
-
-};
-
-
-// =====================================
-// CHECK ADMIN ROLE
-// =====================================
-
-export const adminMiddleware = (req, res, next) => {
-
-    const allowedRoles = ["admin", "super_admin"];
-
-    if (
-        !req.user ||
-        !allowedRoles.includes(req.user.role) ||
-        req.user.accountType !== "admin"
-    ) {
-
-        return res.status(403).json({
-            success: false,
-            message: "Access denied. Admin privileges required"
-        });
-
-    }
-
-    next();
-
-};
+}

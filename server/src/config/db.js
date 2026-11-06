@@ -8,7 +8,7 @@ console.log("Database configuration check:", {
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     database: process.env.DB_DATABASE,
-    passwordLoaded: process.env.DB_PASSWORD !== undefined
+   
 });
 
 const pool = createPool({
@@ -20,13 +20,6 @@ const pool = createPool({
     connectionLimit: 10
 });
 
-pool.getConnection()
-    .then(connection => {
-        console.log("MySQL Connected Successfully!");
-        connection.release();
-    })
-    .catch(error => {
-        console.error("MySQL Connection Failed:", error.message);
-    });
 
 export default pool;
+

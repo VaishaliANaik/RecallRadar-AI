@@ -8,16 +8,17 @@ import {
     deleteProduct
 } from "../Controllers/productController.js";
 
+import { authAdmin } from "../middleware/authUser.js";
+
 import {
     authMiddleware,
-    adminMiddleware
 } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // All product APIs require admin authentication
 router.use(authMiddleware);
-router.use(adminMiddleware);
+router.use(authAdmin);
 
 // GET all products
 router.get("/", getProducts);

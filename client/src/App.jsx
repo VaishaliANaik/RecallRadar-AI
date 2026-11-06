@@ -84,13 +84,22 @@
 // export default App;
 
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
+import Batches from "./pages/Batches";
+import Supplier from "./pages/SupplierPage"
 
 import SupplierLogin from "./pages/supplier/SupplierLogin";
 import SupplierDashboard from "./pages/supplier/SupplierDashboard";
@@ -99,52 +108,66 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export default function App() {
-    return (
-        <BrowserRouter>
-            <Routes>
 
-                {/* Opening Page */}
-                <Route path="/" element={<Welcome />} />
+  return (
+    <BrowserRouter>
 
-                {/* Admin Authentication */}
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<Signup />} />
+      <Routes>
 
-                {/* Supplier Authentication */}
-                <Route
-                    path="/supplier/login"
-                    element={<SupplierLogin />}
-                />
+        {/* Opening Page */}
+        <Route path="/" element={<Welcome />} />
 
-                {/* Admin Dashboard */}
-                <Route path="/dashboard" element={<Dashboard />}>
-                    <Route
-                        index
-                        element={<h2>Admin Dashboard</h2>}
-                    />
+        {/* Admin Authentication */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
-                    <Route
-                        path="products"
-                        element={<Products />}
-                    />
-                </Route>
+        {/* Supplier Authentication */}
+        <Route
+          path="/suppliers/login"
+          element={<SupplierLogin />}
+        />
 
-                {/* Supplier Dashboard */}
-                <Route
-                    path="/supplier/dashboard"
-                    element={<SupplierDashboard />}
-                />
+        {/* Admin Dashboard */}
+        <Route path="/dashboard" element={<Dashboard />}>
 
-                {/* Invalid Routes */}
-                <Route
-                    path="*"
-                    element={<Navigate to="/" replace />}
-                />
+          <Route
+            index
+            element={<h2>Admin Dashboard</h2>}
+          />
 
-            </Routes>
+          <Route
+            path="products"
+            element={<Products />}
+          />
 
-            <ToastContainer position="top-right" />
-        </BrowserRouter>
-    );
+          <Route
+            path="batches"
+            element={<Batches />}
+          />
+
+          <Route
+            path="Suppliers"
+            element={<Supplier/>}
+          />
+
+        </Route>
+
+        {/* Supplier Dashboard */}
+        <Route
+          path="/supplier/dashboard"
+          element={<SupplierDashboard />}
+        />
+
+        {/* Invalid Routes */}
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+
+      </Routes>
+
+      <ToastContainer position="top-right" />
+
+    </BrowserRouter>
+  );
 }
-

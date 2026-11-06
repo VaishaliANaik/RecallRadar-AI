@@ -86,7 +86,7 @@ export async function registerAdminController(req, res) {
         const hash = await bcrypt.hash(password, 12);
 
         const [result] = await pool.execute(
-            `INSERT INTO admins
+            `INSERT INTO users
              (name, email, password, role)
              VALUES (?, ?, ?, ?)`,
             [
