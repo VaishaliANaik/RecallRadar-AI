@@ -1,109 +1,340 @@
 
+// import { useEffect, useState } from "react";
+
+// import {
+//     useNavigate,
+//     Link,
+//     Outlet
+// } from "react-router-dom";
+
+// import {
+//     getCurrentAdmin,
+//     logoutAdmin
+// } from "../services/authService";
+
+// import { toast } from "react-toastify";
+
+// function Dashboard() {
+
+//     const navigate = useNavigate();
+
+//     const [admin, setAdmin] = useState(null);
+//     const [loading, setLoading] = useState(true);
+
+//     // =====================================
+//     // VERIFY ADMIN AUTHENTICATION
+//     // =====================================
+
+//     useEffect(() => {
+
+//         const checkAdmin = async () => {
+
+//             try {
+
+//                 const response = await getCurrentAdmin();
+
+//                 const loggedInAdmin = response.data.user;
+
+//                 // Verify actual database role
+//                 const allowedRoles = ["admin", "super_admin"];
+
+//                 if (
+//                     !response.data.success ||
+//                     !allowedRoles.includes(loggedInAdmin?.role)
+//                 ) {
+//                     toast.error("Admin access required");
+
+//                     navigate("/login", {
+//                         replace: true
+//                     });
+
+//                     return;
+//                 }
+
+//                 setAdmin(loggedInAdmin);
+
+//             } catch (error) {
+
+//                 console.error("Admin authentication failed:", error);
+
+//                 toast.error("Please login again");
+
+//                 navigate("/login", {
+//                     replace: true
+//                 });
+
+//             } finally {
+
+//                 setLoading(false);
+
+//             }
+
+//         };
+
+//         checkAdmin();
+
+//     }, [navigate]);
+
+
+//     // =====================================
+//     // LOGOUT
+//     // =====================================
+
+//     const handleLogout = async () => {
+
+//         try {
+
+//             await logoutAdmin();
+
+//             toast.success("Logged out successfully");
+
+//             navigate("/login", {
+//                 replace: true
+//             });
+
+//         } catch (error) {
+
+//             console.error("Logout error:", error);
+
+//             toast.error("Logout failed");
+
+//         }
+
+//     };
+
+
+//     // =====================================
+//     // LOADING
+//     // =====================================
+
+//     if (loading) {
+//         return <h2>Verifying Admin...</h2>;
+//     }
+
+//     if (!admin) {
+//         return null;
+//     }
+
+
+//     // =====================================
+//     // DASHBOARD UI
+//     // =====================================
+
+//     return (
+
+//         <div className="dashboard-layout">
+
+//             <aside className="sidebar">
+
+//                 <h2>RecallRadar AI</h2>
+
+//                 <nav>
+
+//                     <Link to="/dashboard">
+//                         Dashboard
+//                     </Link>
+
+//                     <Link to="/dashboard/products">
+//                         Products
+//                     </Link>
+
+//                     <Link to="/dashboard/suppliers">
+//                         Suppliers
+//                     </Link>
+
+//                     <Link to="/dashboard/batches">
+//                         Batches
+//                     </Link>
+
+//                 </nav>
+
+//                 <button onClick={handleLogout}>
+//                     Logout
+//                 </button>
+
+//             </aside>
+
+
+//             <main className="dashboard-content">
+
+//                 <header className="dashboard-header">
+
+//                     <h2>Welcome, {admin.name}</h2>
+
+//                     <p>{admin.email}</p>
+
+//                 </header>
+
+//                 <Outlet context={{ admin }} />
+
+//             </main>
+
+//         </div>
+
+//     );
+
+// }
+
+// export default Dashboard;
+
+
+
+
+
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { getCurrentAdmin, logoutAdmin } from "../services/authService";
+import { useNavigate, Link, Outlet } from "react-router-dom";
+
+import {
+  getCurrentAdmin,
+  logoutAdmin
+} from "../services/authService";
+
 import { toast } from "react-toastify";
 
 function Dashboard() {
 
-	const navigate = useNavigate();
+  const navigate = useNavigate();
 
-	const [admin, setAdmin] = useState(null);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
+  // ADMIN AUTHENTICATION
+  useEffect(() => {
 
-		const checkAdmin = async () => {
+    const checkAdmin = async () => {
 
-			try {
+      try {
 
-				const response = await getCurrentAdmin();
+        const response = await getCurrentAdmin();
 
-				setAdmin(response.data.admin);
+        console.log("API Response:", response.data);
 
-			} catch (error) {
+        if (!response.data.success) {
+          throw new Error("Authentication failed");
+        }
 
-				navigate("/login", {
-					replace: true
-				});
+        const currentUser = response.data.user;
 
-			}
+        const allowedRoles = ["admin", "super_admin"];
 
-		};
+        if (!allowedRoles.includes(currentUser?.role)) {
 
-		checkAdmin();
+          toast.error("Admin access required");
 
-	}, [navigate]);
+          navigate("/login", { replace: true });
 
-	const handleLogout = async () => {
+          return;
+        }
 
-		try {
+        setUser(currentUser);
 
-			await logoutAdmin();
+      } catch (error) {
 
-			toast.success("Logged out successfully");
+        console.error("Admin authentication failed:", error);
 
-			navigate("/login", {
-				replace: true
-			});
+        toast.error("Please login again");
 
-		} catch (error) {
+        navigate("/login", { replace: true });
 
-			toast.error("Logout failed");
+      } finally {
 
-		}
+        setLoading(false);
 
-	};
+      }
+    };
 
-	if (!admin) {
-		return <h2>Loading Dashboard...</h2>;
-	}
+    checkAdmin();
 
-	return (
+  }, [navigate]);
 
-		<div className="dashboard">
 
-			<h1>RecallRadar AI</h1>
+  // LOGOUT
+  const handleLogout = async () => {
 
-			<h2>Admin Dashboard</h2>
+    try {
 
-			<h3>Welcome, {admin.name}</h3>
+      await logoutAdmin();
 
-			<p>Email: {admin.email}</p>
+      toast.success("Logged out successfully");
 
-			<p>Role: {admin.role}</p>
+      navigate("/login", { replace: true });
 
-			<button onClick={handleLogout}>
-				Logout
-			</button>
+    } catch (error) {
 
-		</div>
+      console.error("Logout error:", error);
 
-	);
+      toast.error("Logout failed");
+
+    }
+  };
+
+
+  // LOADING
+  if (loading) {
+    return <h2>Verifying Admin...</h2>;
+  }
+
+  if (!user) {
+    return null;
+  }
+
+
+  // DASHBOARD UI
+  return (
+
+    <div className="dashboard-layout">
+
+      <aside className="sidebar">
+
+        <h2>RecallRadar AI</h2>
+
+        <nav>
+
+          <Link to="/dashboard">
+            Dashboard
+          </Link>
+
+          <Link to="/dashboard/products">
+            Products
+          </Link>
+
+          <Link to="/dashboard/suppliers">
+            Suppliers
+          </Link>
+
+          <Link to="/dashboard/batches">
+            Batches
+          </Link>
+
+        </nav>
+
+        <button onClick={handleLogout}>
+          Logout
+        </button>
+
+      </aside>
+
+
+      <main className="dashboard-content">
+
+        <header className="dashboard-header">
+
+          <h2>Welcome, {user.name}</h2>
+
+          <p>{user.email}</p>
+
+        </header>
+
+        <Outlet context={{ user }} />
+
+      </main>
+
+    </div>
+
+  );
 }
 
 export default Dashboard;
 
 
-// function Dashboard() {
 
-// 	return (
-// 		<div className="dashboard">
-
-// 			<h1>RecallRadar AI</h1>
-
-// 			<h2>Admin Dashboard</h2>
-
-// 			<h3>Welcome, Admin</h3>
-
-// 			<p>Email: admin@recallradar.com</p>
-
-// 			<p>Role: Super Admin</p>
-
-// 			<button>Logout</button>
-
-// 		</div>
-// 	);
-
-// }
-
-// export default Dashboard;

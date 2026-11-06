@@ -1,0 +1,363 @@
+
+/* =========================================
+   RECALLRADAR AI - PRODUCT MANAGEMENT
+   ========================================= */
+
+/* MAIN PRODUCTS PAGE */
+
+.products-page {
+    padding: 30px;
+    color: #123b50;
+    min-height: 100%;
+}
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.products-header h1 {
+    font-size: 32px;
+    margin: 0;
+    color: #123b50;
+}
+
+/* ADD PRODUCT BUTTON */
+
+.add-product-btn {
+    background: #078b92;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-product-btn:hover {
+    background: #066f78;
+    transform: translateY(-2px);
+}
+
+/* PRODUCTS CONTENT */
+
+.products-content {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* SEARCH INPUT */
+
+.product-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 1px solid #cbdde0;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.product-search:focus {
+    border-color: #078b92;
+    box-shadow: 0 0 0 3px rgba(7, 139, 146, 0.1);
+}
+
+/* PRODUCT TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.product-table th,
+.product-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5eeee;
+    text-align: left;
+}
+
+.product-table th {
+    background: #eaf5f5;
+    color: #17485a;
+    font-weight: 600;
+}
+
+.product-table tbody tr:hover {
+    background: #f5fbfb;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn {
+    background: #e5f3ff;
+    color: #1767b1;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #cce6ff;
+}
+
+/* EMPTY AND LOADING STATES */
+
+.empty-products {
+    padding: 30px 0;
+    text-align: center;
+    color: #777;
+}
+
+.loading-text {
+    text-align: center;
+    padding: 25px;
+    color: #66818b;
+}
+
+.product-count {
+    margin-top: 20px;
+    color: #66818b;
+    font-size: 13px;
+}
+
+/* =========================================
+   ADD / EDIT PRODUCT MODAL
+   ========================================= */
+
+.product-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 20, 30, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* FORM CONTAINER */
+
+.product-form {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    animation: modalOpen 0.25s ease;
+}
+
+@keyframes modalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FORM HEADER */
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.form-header h2 {
+    margin: 0;
+    color: #123b50;
+    font-size: 23px;
+}
+
+/* CLOSE BUTTON */
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: #777;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.close-btn:hover {
+    color: #e53935;
+}
+
+/* FORM LABELS */
+
+.product-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #17485a;
+}
+
+/* FORM INPUTS */
+
+.product-form input,
+.product-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbdde0;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.product-form input:focus,
+.product-form textarea:focus {
+    border-color: #078b92;
+    box-shadow: 0 0 0 3px rgba(7, 139, 146, 0.1);
+}
+
+.product-form textarea {
+    resize: vertical;
+}
+
+/* FORM BUTTONS */
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cancel-btn {
+    background: #e9eeee;
+    color: #234;
+}
+
+.cancel-btn:hover {
+    background: #d5dfdf;
+}
+
+.save-btn {
+    background: #078b92;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #066f78;
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .products-page {
+        padding: 18px;
+    }
+
+    .products-header h1 {
+        font-size: 25px;
+    }
+
+    .products-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .products-page {
+        padding: 12px;
+    }
+
+    .products-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .add-product-btn {
+        width: 100%;
+    }
+
+    .product-form {
+        padding: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+}
+
+/* Product action buttons */
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+.delete-btn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}

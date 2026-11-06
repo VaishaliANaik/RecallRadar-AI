@@ -1,24 +1,25 @@
 
 import axios from "axios";
+import API from "./api";
 
-const API = axios.create({
-	baseURL: import.meta.env.VITE_API_URL,
-	withCredentials: true
-});
+// Admin Login
+export const loginAdmin = (data) =>
+    API.post("/auth/login", data);
 
-// Login API
-export const loginAdmin = (data) => {
-	return API.post("/auth/login", data);
-};
+// Admin Signup
+export const registerAdmin = (data) =>
+    API.post("/auth/admin/signup", data);
 
-// Get logged-in admin
-export const getCurrentAdmin = () => {
-	return API.get("/auth/me");
-};
+// Get logged-in Admin
+export const getCurrentAdmin = () =>
+    API.get("/auth/me");
 
-// Logout API
-export const logoutAdmin = () => {
-	return API.post("/auth/logout");
-};
+// Logout
+export const logoutAdmin = () =>
+    API.post("/auth/logout");
+
+// Existing user signup API
+export const registerUser = (data) =>
+    API.post("/auth/signup", data);
 
 export default API;
