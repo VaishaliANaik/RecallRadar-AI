@@ -1,16 +1,18 @@
+
 import pool from "../config/db.js";
 
 export const getAllSuppliers = async (req, res) => {
     try {
         const sql = `
-            SELECT 
-                supplier_id,
+            SELECT
+                id AS supplier_id,
                 name,
                 email,
                 phone,
                 address
-            FROM suppliers
-            ORDER BY supplier_id DESC
+            FROM users
+            WHERE role = 'supplier'
+            ORDER BY id DESC
         `;
 
         const [result] = await pool.execute(sql);

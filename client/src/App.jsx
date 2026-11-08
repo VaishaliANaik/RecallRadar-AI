@@ -1,89 +1,3 @@
-// import {
-//     BrowserRouter,
-//     Routes,
-//     Route,
-//     Navigate
-// } from "react-router-dom";
-
-// import Welcome from "./pages/Welcome";
-// import Login from "./pages/Login";
-// import Dashboard from "./pages/Dashboard";
-// import Products from "./pages/Products";
-
-// // Member 2 creates these components
-// import SupplierLogin from "./pages/supplier/SupplierLogin";
-// import SupplierDashboard from "./pages/supplier/SupplierDashboard";
-
-// // import Signup from "./pages/Signup";
-
-// import { ToastContainer } from "react-toastify";
-// import "react-toastify/dist/ReactToastify.css";
-
-// function App() {
-
-//     return (
-//         <BrowserRouter>
-
-//             <Routes>
-
-//                 {/* Starting page */}
-//                 <Route
-//                     path="/"
-//                     element={<Welcome />}
-//                 />
-
-//                 {/* Admin login */}
-//                 <Route
-//                     path="/login"
-//                     element={<Login />}
-//                 />
-
-//                 {/* Supplier login */}
-//                 <Route
-//                     path="/supplier/login"
-//                     element={<SupplierLogin />}
-//                 />
-
-//                 {/* Admin dashboard */}
-//                 <Route
-//                     path="/dashboard"
-//                     element={<Dashboard />}
-//                 >
-//                     <Route
-//                         index
-//                         element={<h2>Admin Dashboard</h2>}
-//                     />
-
-//                     <Route
-//                         path="products"
-//                         element={<Products />}
-//                     />
-//                 </Route>
-
-//                 {/* Supplier dashboard */}
-//                 <Route
-//                     path="/supplier/dashboard"
-//                     element={<SupplierDashboard />}
-//                 />
-
-//                 {/* Remove public supplier signup */}
-
-//                 <Route
-//                     path="*"
-//                     element={<Navigate to="/" replace />}
-//                 />
-
-//             </Routes>
-
-//             <ToastContainer />
-
-//         </BrowserRouter>
-//     );
-// }
-
-// export default App;
-
-
 
 import {
   BrowserRouter,
@@ -92,6 +6,7 @@ import {
   Navigate
 } from "react-router-dom";
 
+// Existing pages
 import Welcome from "./pages/Welcome";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
@@ -99,37 +14,61 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
 import Batches from "./pages/Batches";
-import Supplier from "./pages/SupplierPage"
+import Supplier from "./pages/SupplierPage";
 
+// Supplier pages
 import SupplierLogin from "./pages/supplier/SupplierLogin";
 import SupplierDashboard from "./pages/supplier/SupplierDashboard";
+import SupplierLayout from "./pages/supplier/SupplierLayout";
+import SupplierProfile from "./pages/supplier/SupplierProfile";
+import SupplierBatches from "./pages/supplier/SupplierBatches";
+import SupplierReturns from "./pages/supplier/SupplierReturns";
 
+// Toast notifications
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-export default function App() {
-
+function App() {
   return (
     <BrowserRouter>
-
       <Routes>
 
-        {/* Opening Page */}
-        <Route path="/" element={<Welcome />} />
-
-        {/* Admin Authentication */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-
-        {/* Supplier Authentication */}
+        {/* =========================
+            LANDING PAGE
+        ========================= */}
         <Route
-          path="/suppliers/login"
+          path="/"
+          element={<Welcome />}
+        />
+
+        {/* =========================
+            ADMIN AUTHENTICATION
+        ========================= */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
+
+        {/* =========================
+            SUPPLIER LOGIN
+        ========================= */}
+        <Route
+          path="/supplier/login"
           element={<SupplierLogin />}
         />
 
-        {/* Admin Dashboard */}
-        <Route path="/dashboard" element={<Dashboard />}>
-
+        {/* =========================
+            ADMIN DASHBOARD
+        ========================= */}
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        >
           <Route
             index
             element={<h2>Admin Dashboard</h2>}
@@ -147,18 +86,47 @@ export default function App() {
 
           <Route
             path="Suppliers"
-            element={<Supplier/>}
+            element={<Supplier />}
+          />
+        </Route>
+
+        {/* =========================
+            SUPPLIER PORTAL
+        ========================= */}
+        <Route
+          path="/supplier"
+          element={<SupplierLayout />}
+        >
+
+          {/* Supplier Dashboard */}
+          <Route
+            path="dashboard"
+            element={<SupplierDashboard />}
+          />
+
+          {/* Supplier Profile */}
+          <Route
+            path="profile"
+            element={<SupplierProfile />}
+          />
+
+          {/* Supplier Batches */}
+          <Route
+            path="batches"
+            element={<SupplierBatches />}
+          />
+
+          {/* Supplier Return Requests */}
+          <Route
+            path="returns"
+            element={<SupplierReturns />}
           />
 
         </Route>
 
-        {/* Supplier Dashboard */}
-        <Route
-          path="/supplier/dashboard"
-          element={<SupplierDashboard />}
-        />
-
-        {/* Invalid Routes */}
+        {/* =========================
+            INVALID ROUTES
+        ========================= */}
         <Route
           path="*"
           element={<Navigate to="/" replace />}
@@ -166,8 +134,11 @@ export default function App() {
 
       </Routes>
 
+      {/* TOAST NOTIFICATIONS */}
       <ToastContainer position="top-right" />
 
     </BrowserRouter>
   );
 }
+
+export default App;

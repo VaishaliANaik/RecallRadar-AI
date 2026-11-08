@@ -11,6 +11,7 @@ import profile from "./Routes/profile.js";
 import SignIn from "./Routes/SignIn.js";
 import productRoutes from "./Routes/productRoutes.js";
 import  suppliers from "./module/supplier.js"
+import supplierBatchRoutes from "./Routes/supplierBatchRoutes.js";
 
 export const app = express();
 
@@ -45,6 +46,8 @@ app.use("/api/auth",batch);
 
 //Suppliers
 app.use("/api/auth",suppliers);
+
+app.use("/api/supplier", supplierBatchRoutes);
 
 // HOME ROUTE
 app.get("/", (req, res) => {

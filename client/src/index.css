@@ -300,3 +300,30 @@ body {
 .signup-box input {
     max-width: 100%;
 }
+
+.supplier-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.supplier-password-wrapper input {
+    width: 100%;
+    padding-right: 65px;
+}
+
+.supplier-password-toggle {
+    position: absolute;
+    right: 10px;
+    width: auto !important;
+    padding: 5px 8px !important;
+    background: transparent !important;
+    color: #0d9488 !important;
+    border: none !important;
+    cursor: pointer;
+}
+
+.supplier-back-link {
+    margin-top: 20px;
+    text-align: center;
+}

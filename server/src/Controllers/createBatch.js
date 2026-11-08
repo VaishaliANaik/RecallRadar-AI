@@ -1,3 +1,4 @@
+
 import pool from "../config/db.js";
 
 export const createBatch = async (req, res) => {
@@ -10,6 +11,7 @@ export const createBatch = async (req, res) => {
     quantity,
   } = req.body || {};
 
+  // Validate required fields
   if (
     !product_id ||
     !supplier_id ||
@@ -24,6 +26,7 @@ export const createBatch = async (req, res) => {
     });
   }
 
+  // Validate quantity
   if (Number(quantity) <= 0 || !Number.isFinite(Number(quantity))) {
     return res.status(400).json({
       success: false,
@@ -31,6 +34,7 @@ export const createBatch = async (req, res) => {
     });
   }
 
+  // Validate dates
   if (new Date(manufacturing_date) >= new Date(expiry_date)) {
     return res.status(400).json({
       success: false,
@@ -39,43 +43,59 @@ export const createBatch = async (req, res) => {
   }
 
   try {
-    //checking if batch already exists
-    let checkQuery = `SELECT * FROM batches where batch_number=?`;
-    const [batch] = await pool.execute(checkQuery, [batch_number]);
+    // Check whether batch number already exists
+    const [batch] = await pool.execute(
+      `SELECT batch_id FROM batches WHERE batch_number = ?`,
+      [batch_number]
+    );
 
     if (batch.length !== 0) {
       return res.status(409).json({
         success: false,
-        message: "batch already exists",
+        message: "Batch already exists",
       });
     }
 
-    //checking if product exists
-    const [product] = await pool.execute(`SELECT * FROM products where product_id=?`, [product_id]);
+    // Check whether product exists
+    const [product] = await pool.execute(
+      `SELECT product_id FROM products WHERE product_id = ?`,
+      [product_id]
+    );
 
     if (product.length === 0) {
-      return res.status(409).json({
+      return res.status(404).json({
         success: false,
-        message: "Product does not exists",
+        message: "Product does not exist",
       });
     }
 
-    //checking if supplier exists
-    const [supplier] = await pool.execute(`SELECT * FROM suppliers where supplier_id=?`, [supplier_id]);
+    // Check whether supplier exists in the shared users table
+    // Only active users with supplier role are accepted
+    const [supplier] = await pool.execute(
+      `SELECT id FROM users
+       WHERE id = ? AND role = 'supplier' AND status = 'active'`,
+      [supplier_id]
+    );
 
     if (supplier.length === 0) {
-      return res.status(409).json({
+      return res.status(404).json({
         success: false,
-        message: "supplier does not exists",
+        message: "Active supplier does not exist",
       });
     }
 
-
+    // Create batch
     const query = `
-        INSERT INTO batches
-        (product_id, supplier_id, batch_number,
-        manufacturing_date, expiry_date, quantity)
-        VALUES (?, ?, ?, ?, ?, ?)
+      INSERT INTO batches
+      (
+        product_id,
+        supplier_id,
+        batch_number,
+        manufacturing_date,
+        expiry_date,
+        quantity
+      )
+      VALUES (?, ?, ?, ?, ?, ?)
     `;
 
     const [result] = await pool.execute(query, [
@@ -92,8 +112,9 @@ export const createBatch = async (req, res) => {
       message: "Batch successfully created",
       batchId: result.insertId,
     });
+
   } catch (error) {
-    console.error(error);
+    console.error("Create Batch Error:", error);
 
     return res.status(500).json({
       success: false,
