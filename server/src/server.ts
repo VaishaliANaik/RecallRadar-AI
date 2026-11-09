@@ -5,12 +5,17 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 // Import Routes
+import returnRequestRoutes from "./Routes/supplierReturn.js";
 import batch from "./module/batch.js";
 import Register from "./Routes/Register.js";
 import profile from "./Routes/profile.js";
 import SignIn from "./Routes/SignIn.js";
 import productRoutes from "./Routes/productRoutes.js";
-import  suppliers from "./module/supplier.js"
+import supplier from "./module/Supplier.js";
+import admin from "./Routes/adminReturn.js";
+import adminDashboard from "./Routes/adminDashboard.js"
+import adminPasswordChange from  "./Routes/adminProfile.js";
+import publicBatchRoutes from "./Routes/publicBatchRoutes.js";
 
 export const app = express();
 
@@ -44,7 +49,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/auth",batch);
 
 //Suppliers
-app.use("/api/auth",suppliers);
+app.use("/api/auth",supplier);
 
 // HOME ROUTE
 app.get("/", (req, res) => {
@@ -53,6 +58,23 @@ app.get("/", (req, res) => {
         message: "RecallRadar API running"
     });
 });
+
+//Return route
+app.use(
+    "/api/supplier/returns",
+    returnRequestRoutes
+);
+
+app.use("/uploads", express.static("uploads"));
+
+
+app.use("/api/admin/returns",admin);
+
+app.use("/api/admin/dashboard", adminDashboard);
+
+app.use("/api/admin/profile",adminPasswordChange);
+
+app.use("/api/public", publicBatchRoutes);
 
 // SERVER START
 const PORT = Number(process.env.PORT) || 6500;

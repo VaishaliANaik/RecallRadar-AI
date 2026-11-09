@@ -1,11 +1,31 @@
-import express from "express";
-import { authMiddleware } from "../middleware/authMiddleware.js";
-import { authAdmin } from "../middleware/authUser.js";
-import { fetchingbatch } from "../Controllers/fetchingBatch.js";
-import { getAllSuppliers } from "../Controllers/supplierController.js";
+import  express from "express"
+import { 
+    getAllSuppliers,
+    addSupplier,
+    getSupplierById,
+    updateSupplier,
+    deleteSupplier
+
+ } from "../Controllers/supplierController.js";
+
 
 const router = express.Router();
 
-router.get("/home/suppliers",authMiddleware,authAdmin,getAllSuppliers);
+
+
+// GET all suppliers
+router.get("/home/suppliers", getAllSuppliers);
+
+// GET supplier by ID
+router.get("/supplier/:id", getSupplierById);
+
+// ADD supplier
+router.post("/supplier/add", addSupplier);
+
+// UPDATE supplier
+router.put("/home/supplier/:id", updateSupplier);
+
+// DELETE supplier
+router.delete("/supplier/:id", deleteSupplier);
 
 export default router;

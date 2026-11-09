@@ -36,3 +36,14 @@ export const authAdmin = (req, res, next) => {
 
     }
 };
+
+export default function authSupplier(req, res, next) {
+  if (req.user?.role !== "supplier") {
+    return res.status(403).json({
+      success: false,
+      message: "Supplier access only"
+    });
+  }
+
+  next();
+}
