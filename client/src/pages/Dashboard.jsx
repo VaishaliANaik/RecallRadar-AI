@@ -180,7 +180,7 @@
 
 
 
-
+import "./Dashboard.css";
 import { useEffect, useState } from "react";
 import { useNavigate, Link, Outlet } from "react-router-dom";
 
@@ -305,6 +305,12 @@ function Dashboard() {
           <Link to="/dashboard/batches">
             Batches
           </Link>
+
+          <Link to="/dashboard/return-requests">
+            Return Requests
+          </Link>
+
+          <Link to="/dashboard/profile">Profile</Link>
 
         </nav>
 

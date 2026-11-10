@@ -11,6 +11,7 @@ import {
 import { changePassword,verifyCurrentPassword } from "../Controllers/changePassqord.js";
 import upload from "../middleware/uploadMiddleware.js";
 import {authMiddleware} from "../middleware/authMiddleware.js";
+import authSupplier from "../middleware/authUser.js";
 
 const router = express.Router();
 
@@ -18,6 +19,7 @@ const router = express.Router();
 router.get(
   "/batches",
   authMiddleware,
+  authSupplier,
   getSupplierBatches
 );
 
@@ -25,6 +27,7 @@ router.get(
 router.post(
   "/",
   authMiddleware,
+  authSupplier,
   upload.single("defect_image"),
   createReturnRequest
 );
@@ -33,6 +36,7 @@ router.post(
 router.get(
   "/",
   authMiddleware,
+  authSupplier,
   getSupplierReturns
 );
 
@@ -40,18 +44,21 @@ router.get(
 router.get(
   "/:id",
   authMiddleware,
+  authSupplier,
   getReturnRequestById
 );
 
 router.post(
     "/verify-password",
     authMiddleware,
+    authSupplier,
     verifyCurrentPassword
 );
 
 router.put(
     "/change-password",
     authMiddleware,
+    authSupplier,
     changePassword
 );
 
