@@ -44,7 +44,11 @@ export async function authController(req, res) {
         id: user.id,
         name:user.name,
         email: user.email,
-        role:user.role
+        role:user.role,
+        phone:user.phone,
+        address:user.address,
+        gst_number:user.gst_number,
+        status:user.status
       },
       process.env.JWT_SECRET,
       {
@@ -61,7 +65,7 @@ export async function authController(req, res) {
         id: user.id,
         name: user.name,
         email: user.email,
-        role: user.role
+        role: user.role  
       },
     });
   } catch (error) {

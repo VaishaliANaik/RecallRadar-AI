@@ -61,6 +61,8 @@ function SupplierProfile() {
         const response = await API.get("/auth/me");
         const user = response.data.user;
 
+        console.log(user);
+
         if (user.role !== "supplier") {
           toast.error("Supplier access only");
           return;

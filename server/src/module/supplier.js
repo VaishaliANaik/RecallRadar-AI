@@ -15,18 +15,18 @@ const router = express.Router();
 
 
 // GET all suppliers
-router.get("/home/suppliers", authAdmin,getAllSuppliers);
+router.get("/home/suppliers",getAllSuppliers);
 
 // GET supplier by ID
 router.get("/supplier/:id", getSupplierById);
 
 // ADD supplier
-router.post("/supplier/add",authAdmin, addSupplier);
+router.post("/supplier/add", addSupplier);
 
 // UPDATE supplier
-router.put("/home/supplier/:id",authAdmin, updateSupplier);
+router.put("/home/supplier/:id", updateSupplier);
 
 // DELETE supplier
-router.delete("/supplier/:id",authAdmin, deleteSupplier);
+router.delete("/supplier/:id",deleteSupplier);
 
 export default router;

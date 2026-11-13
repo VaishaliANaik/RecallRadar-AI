@@ -19,7 +19,6 @@ const router = express.Router();
 router.get(
   "/batches",
   authMiddleware,
-  authSupplier,
   getSupplierBatches
 );
 
